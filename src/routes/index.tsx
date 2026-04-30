@@ -3,6 +3,7 @@ import { Link, createFileRoute } from "@tanstack/react-router"
 import { useServerFn } from "@tanstack/react-start"
 import { InstagramIcon, TiktokIcon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
+import { toast } from "sonner"
 import type { WaitlistDevice } from "@/server/waitlist"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -76,13 +77,20 @@ function App() {
       })
       setSubmitStatus("success")
       setIsDeviceDialogOpen(false)
+      toast.success("You're on the waitlist.", {
+        description: "We'll send early access details to your email.",
+      })
     } catch (error) {
-      setSubmitStatus("error")
-      setSubmitError(
+      const message =
         error instanceof Error
           ? error.message
           : "Something went wrong. Please try again."
-      )
+
+      setSubmitStatus("error")
+      setSubmitError(message)
+      toast.error("Waitlist signup failed.", {
+        description: message,
+      })
     } finally {
       setIsSubmitting(false)
     }
